@@ -13,13 +13,27 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Hailey Device Repair | Computer & Phone Repair in Idaho",
+  title: "Hailey Device Repair | Computer & Phone Repair in Hailey, Idaho",
   description:
-    "Fast, honest device repair in Hailey, Idaho. Screen replacement, battery service, water damage, mail-in repair statewide. Walk-ins welcome.",
+    "Fast, honest device repair in Hailey, Idaho. Screen replacements done same day. Computer, phone, and tablet repair. Mail-in repair available statewide across Idaho.",
+  keywords: [
+    "phone repair Hailey Idaho",
+    "computer repair Wood River Valley",
+    "screen replacement Hailey",
+    "device repair near me Idaho",
+    "mail-in repair Idaho",
+    "laptop repair Ketchum",
+  ],
   openGraph: {
-    title: "Hailey Device Repair",
-    description: "Computer & phone repair in Hailey, Idaho. Statewide mail-in service.",
+    title: "Hailey Device Repair — Same-Day Phone & Computer Repair",
+    description:
+      "Most screen replacements done same day. Walk-ins welcome in Hailey. Statewide mail-in service across Idaho.",
     type: "website",
+    locale: "en_US",
+  },
+  robots: {
+    index: true,
+    follow: true,
   },
 };
 

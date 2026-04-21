@@ -29,16 +29,24 @@ const stats = [
 ];
 
 export default function TrustSection() {
+  const spring = { type: "spring" as const, stiffness: 100, damping: 20 };
+
   return (
-    <section id="reviews" className="relative bg-[#0f172a] py-24 text-white md:py-32">
-      <div className="mx-auto max-w-[1400px] px-6">
+    <section
+      id="reviews"
+      className="relative overflow-hidden bg-[#0a0f1a] py-24 text-white md:py-32"
+    >
+      {/* Subtle radial glow */}
+      <div className="pointer-events-none absolute -top-1/3 left-1/2 h-[600px] w-[600px] -translate-x-1/2 rounded-full bg-[#059669]/8 blur-[160px]" />
+
+      <div className="relative mx-auto max-w-[1400px] px-6">
         {/* Stats row */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-80px" }}
-          transition={{ type: "spring", stiffness: 100, damping: 20 }}
-          className="mb-20 grid grid-cols-2 gap-8 border-b border-white/10 pb-16 md:grid-cols-4"
+          transition={spring}
+          className="mb-20 grid grid-cols-2 gap-6 border-b border-white/10 pb-14 sm:grid-cols-4 sm:gap-10"
         >
           {stats.map((stat, i) => (
             <motion.div
@@ -46,25 +54,30 @@ export default function TrustSection() {
               initial={{ opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ delay: i * 0.1, type: "spring", stiffness: 100, damping: 20 }}
-              className="flex flex-col gap-2"
+              transition={{ delay: i * 0.08, ...spring }}
+              className="flex flex-col gap-1.5"
             >
-              <stat.icon weight="duotone" className="h-6 w-6 text-[#059669]" />
-              <p className="text-2xl font-semibold tracking-tight">{stat.value}</p>
-              <p className="text-sm text-[#94a3b8]">{stat.label}</p>
+              <stat.icon
+                weight="duotone"
+                className="mb-1 h-5 w-5 text-[#059669]"
+              />
+              <p className="text-2xl font-semibold tracking-tight tabular-nums">
+                {stat.value}
+              </p>
+              <p className="text-sm text-[#64748b]">{stat.label}</p>
             </motion.div>
           ))}
         </motion.div>
 
-        {/* Reviews */}
+        {/* Header */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-80px" }}
-          transition={{ type: "spring", stiffness: 100, damping: 20 }}
+          transition={spring}
           className="mb-12"
         >
-          <p className="mb-3 text-xs font-semibold uppercase tracking-wider text-[#059669]">
+          <p className="mb-3 text-xs font-semibold uppercase tracking-widest text-[#059669]">
             Real reviews
           </p>
           <h2 className="max-w-[20ch] text-3xl font-semibold tracking-tight leading-tight md:text-5xl">
@@ -72,36 +85,39 @@ export default function TrustSection() {
           </h2>
         </motion.div>
 
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+        {/* Reviews — no equal 3-col cards, use asymmetric grid */}
+        <div className="grid grid-cols-1 gap-5 md:grid-cols-12">
           {reviews.map((review, i) => (
             <motion.div
               key={review.name}
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-40px" }}
-              transition={{
-                type: "spring",
-                stiffness: 100,
-                damping: 20,
-                delay: i * 0.1,
-              }}
-              className="rounded-[2rem] border border-white/10 bg-white/5 p-8 backdrop-blur-sm"
+              transition={{ ...spring, delay: i * 0.1 }}
+              className={`rounded-[2rem] border border-white/[0.06] bg-white/[0.03] p-8 backdrop-blur-sm transition-colors duration-300 hover:bg-white/[0.06] ${
+                i === 1 ? "md:col-span-5" : "md:col-span-7"
+              }`}
             >
               <div className="mb-4 flex gap-1">
                 {[...Array(5)].map((_, j) => (
                   <Star
                     key={j}
                     weight="fill"
-                    className="h-4 w-4 text-[#059669]"
+                    className="h-3.5 w-3.5 text-[#059669]"
                   />
                 ))}
               </div>
-              <p className="mb-6 text-[15px] leading-relaxed text-[#cbd5e1]">
+              <p className="mb-6 text-[15px] leading-[1.7] text-[#cbd5e1]">
                 &ldquo;{review.text}&rdquo;
               </p>
-              <div>
-                <p className="text-sm font-semibold">{review.name}</p>
-                <p className="text-xs text-[#64748b]">{review.location}</p>
+              <div className="flex items-center gap-3">
+                <div className="flex h-9 w-9 items-center justify-center rounded-full bg-white/10 text-xs font-semibold text-white">
+                  {review.name.charAt(0)}
+                </div>
+                <div>
+                  <p className="text-sm font-semibold">{review.name}</p>
+                  <p className="text-xs text-[#64748b]">{review.location}</p>
+                </div>
               </div>
             </motion.div>
           ))}
